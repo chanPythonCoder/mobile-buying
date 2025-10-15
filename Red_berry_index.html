@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mobile Store</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #187096, #121d20, #425c68);
+      color: #11076b;
+    }
+    h1 {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 2.5rem;
+      color: #f1c40f;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+    }
+    .mobile-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .mobile {
+      background: linear-gradient(to bottom right, #1e3c72, #2a5298);
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      padding: 20px;
+      text-align: center;
+    }
+    .mobile:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 25px rgba(0, 0, 0, 0.4);
+    }
+    .mobile img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    .mobile h3 {
+      font-size: 1.3rem;
+      margin: 10px 0;
+      color: #ffffff;
+    }
+    .mobile p {
+      font-size: 1.1rem;
+      color: #f39c12;
+      font-weight: bold;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2rem; }
+      .mobile-list { padding: 20px; gap: 20px; }
+      .mobile { padding: 15px; }
+      .mobile img { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Buy a Mobile</h1>
+  <div class="mobile-list">
+    <div class="mobile" onclick="selectMobile('iPhone 14', '₹79,900', 'H:\\RedBerry\\mob6.avif')">
+      <img src="H:\RedBerry\mob6.avif" alt="iPhone 14" />
+      <h3>iPhone 14</h3>
+      <p>₹79,900</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('Samsung Galaxy S23', '₹74,999', 'H:\\RedBerry\\sam2.avif')">
+      <img src="H:\RedBerry\sam2.avif" alt="Samsung Galaxy S23" />
+      <h3>Samsung Galaxy S23</h3>
+      <p>₹74,999</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('OnePlus 11', '₹56,999', 'H:\\RedBerry\\mob1.avif')">
+      <img src="H:\RedBerry\mob1.avif" alt="OnePlus 11" />
+      <h3>OnePlus 11</h3>
+      <p>₹56,999</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('Redmi 11', '₹59,999', 'H:\\RedBerry\\mob2.avif')">
+      <img src="H:\RedBerry\mob2.avif" alt="Redmi 11" />
+      <h3>Redmi 11</h3>
+      <p>₹59,999</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('Realme 12 pro', '₹36,999', 'H:\\RedBerry\\redmi.avif')">
+      <img src="H:\RedBerry\\redmi.avif" alt="Realme 12 pro" />
+      <h3>Realme 12 pro</h3>
+      <p>₹36,999</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('Samsung', '₹1,56,999', 'H:\\RedBerry\\mob5.avif')">
+      <img src="H:\RedBerry\\mob5.avif" alt="Samsung" />
+      <h3>Samsung</h3>
+      <p>₹1,56,999</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('iPhone', '₹1,99,999', 'H:\\RedBerry\\mob4.avif')">
+      <img src="H:\RedBerry\\mob4.avif" alt="iPhone" />
+      <h3>iPhone</h3>
+      <p>₹1,99,999</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('iPhone', '₹1,59,999', 'H:\\RedBerry\\mob3.avif')">
+      <img src="H:\RedBerry\\mob3.avif" alt="iPhone" />
+      <h3>iPhone</h3>
+      <p>₹1,59,999</p>
+    </div>
+    <div class="mobile" onclick="selectMobile('Samsung', '₹50,999', 'H:\\RedBerry\\mob.avif')">
+      <img src="H:\RedBerry\\mob.avif" alt="Samsung" />
+      <h3>Samsung</h3>
+      <p>₹50,999</p>
+    </div>
+  </div>
+  <script>
+    function selectMobile(productName, productPrice, imageSrc) {
+      const encodedName = encodeURIComponent(productName);
+      const encodedPrice = encodeURIComponent(productPrice);
+      const encodedImage = encodeURIComponent(imageSrc);
+      // Redirect to form.html with all three query parameters
+      window.location.href = `form.html?product=${encodedName}&price=${encodedPrice}&image=${encodedImage}`;
+    }
+  </script>
+</body>
+</html>

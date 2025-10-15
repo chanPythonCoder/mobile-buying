@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delivery Form</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(to right, #187096, #121d20, #425c68); color: #ffffff; }
+    h1, h2 { text-align: center; }
+    form {
+      max-width: 600px; margin: 20px auto; padding: 20px;
+      background: linear-gradient(to right, #82969e, #537e8a, #425c68); border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, textarea, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #cccccc3a; border-radius: 4px; box-sizing: border-box; }
+    button { margin-top: 15px; padding: 10px; width: 100%; background-color: #1e3c72; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer;}
+    button:hover { background-color: #2a5298; }
+    .product-details { max-width: 600px; margin: 20px auto; background: #56a2ce; padding: 10px 20px; border-left: 4px solid #537ba5; color: #000; }
+    .product-details img { max-width: 100%; border-radius: 8px; }
+    #map {
+      margin: 20px auto; height: 400px; width: 90%; border: 1px solid #a78181;
+      background: linear-gradient(to right, #acbfc7, #81a9b4, #84a4b3);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Delivery Details</h1>
+  <div class="product-details">
+    <img src="" alt="Product Image" id="productImage"/>
+    <p><strong>Product:</strong> <span id="productName">N/A</span></p>
+    <p><strong>Price:</strong> <span id="productPrice">N/A</span></p>
+  </div>
+  <form id="deliveryForm" onsubmit="submitForm(event)">
+    <label for="name">👤 Full Name:</label>
+    <input type="text" id="name" name="name" required />
+    <label for="email">📧 Email:</label>
+    <input type="email" id="email" name="email" required />
+    <label for="phone">📞 Phone Number:</label>
+    <input type="tel" id="phone" name="phone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" title="Enter a 10-digit phone number" />
+    <label for="address">🏠 Street Address:</label>
+    <textarea id="address" name="address" required></textarea>
+    <label for="city">🏙️ City:</label>
+    <input type="text" id="city" name="city" required />
+    <label for="state">📍 State / Province:</label>
+    <input type="text" id="state" name="state" required />
+    <label for="zip">📫 ZIP / Postal Code:</label>
+    <input type="text" id="zip" name="zip" required pattern="[0-9]{5}" maxlength="5" title="Enter a 5-digit ZIP code" />
+    <label for="country">🌍 Country:</label>
+    <select id="country" name="country" required>
+      <option value="">Select Country</option>
+      <option value="USA">United States</option>
+      <option value="Canada">Canada</option>
+      <option value="India">India</option>
+    </select>
+    <label for="instructions">📦 Delivery Instructions (Optional):</label>
+    <textarea id="instructions" name="instructions" placeholder="e.g., Leave at the front door."></textarea>
+    <label for="deliveryDate">📅 Preferred Delivery Date:</label>
+    <input type="date" id="deliveryDate" name="deliveryDate" required />
+    <input type="hidden" id="latitude" name="latitude" />
+    <input type="hidden" id="longitude" name="longitude" />
+    <button type="submit">Submit Delivery Info</button>
+  </form>
+  <h2>Your Current Location</h2>
+  <div id="map"></div>
+  <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+  <script>
+    // Correct way to read URL params
+    const params = new URLSearchParams(window.location.search);
+    const productName = params.get("product") || "N/A";
+    const productPrice = params.get("price") || "N/A";
+    const productImage = params.get("image") || "";
+
+    document.getElementById("productName").textContent = decodeURIComponent(productName);
+    document.getElementById("productPrice").textContent = decodeURIComponent(productPrice);
+    if (productImage) {
+      document.getElementById("productImage").src = decodeURIComponent(productImage);
+      document.getElementById("productImage").style.display = "block";
+    } else {
+      document.getElementById("productImage").style.display = "none";
+    }
+
+    let map, marker;
+    function initMap() {
+      const defaultLocation = { lat: 0, lng: 0 };
+      map = new google.maps.Map(document.getElementById("map"), {center: defaultLocation, zoom: 15 });
+      marker = new google.maps.Marker({position: defaultLocation, map: map, title: "Your Location" });
+      if (navigator.geolocation) {
+        navigator.geolocation.watchPosition(
+          (position) => {
+            const pos = { lat: position.coords.latitude, lng: position.coords.longitude };
+            marker.setPosition(pos);
+            map.setCenter(pos);
+            document.getElementById("latitude").value = pos.lat;
+            document.getElementById("longitude").value = pos.lng;
+          },
+          (error) => {
+            console.error("Location error:", error);
+            alert("Location access denied. Please enable GPS.");
+          },
+          { enableHighAccuracy: true, maximumAge: 0, timeout: 5000 }
+        );
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+    function submitForm(event) {
+      event.preventDefault();
+      const formData = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        city: document.getElementById("city").value,
+        state: document.getElementById("state").value,
+        zip: document.getElementById("zip").value,
+        country: document.getElementById("country").value,
+        instructions: document.getElementById("instructions").value,
+        deliveryDate: document.getElementById("deliveryDate").value,
+        latitude: document.getElementById("latitude").value,
+        longitude: document.getElementById("longitude").value,
+      };
+      console.log("📦 Delivery Form Data:", formData);
+      alert("✅ Thank you! Your delivery details have been submitted.");
+      document.getElementById("deliveryForm").reset();
+    }
+  </script>
+</body>
+</html>
